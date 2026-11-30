@@ -1,3 +1,5 @@
+import br.com.personal.screenmatch.model.Movie;
+
 public class Main {
 
     static void main() {
@@ -7,6 +9,6 @@ public class Main {
         matrix.rate(9.5);
 
         matrix.showDetails();
-        System.out.println("Average rating: "+matrix.averageRating());
+        IO.println("Average rating: "+matrix.averageRating());
     }
 }
