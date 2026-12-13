@@ -7,13 +7,15 @@ public class Title {
     private boolean includedInPlan;
     private double sumOfRatings;
     private int amountRatings;
+    private int runtimeInMinutes;
 
     public Title() {}
 
-    public Title(String name, int releaseYear, boolean includedInPlan) {
+    public Title(String name, int releaseYear, boolean includedInPlan, int runtimeInMinutes) {
         this.name = name;
         this.releaseYear = releaseYear;
         this.includedInPlan = includedInPlan;
+        this.runtimeInMinutes = runtimeInMinutes;
     }
 
     public String getName() {
@@ -44,10 +46,17 @@ public class Title {
         return amountRatings;
     }
 
+    public int getRuntimeInMinutes() {
+        return runtimeInMinutes;
+    }
+
+    public void setRuntimeInMinutes(int runtimeInMinutes) {}
+
     public void showDetails() {
         IO.println("Title: " + name);
         IO.println("Release Year: " + releaseYear);
         IO.println("Included in your plan: " + includedInPlan);
+        IO.println("Runtime in minutes: " + getRuntimeInMinutes());
     }
 
     public void rate(double rating) {

@@ -10,10 +10,11 @@ public class TVSerie extends Title {
     }
 
     public TVSerie(String name, int releaseYear, boolean includedInPlan, int seasons,  int episodesPerSeason, int minutesPerEpisode) {
-        super(name, releaseYear, includedInPlan);
         this.seasons = seasons;
         this.episodesPerSeason = episodesPerSeason;
         this.minutesPerEpisode = minutesPerEpisode;
+        var totalRuntime = seasons * episodesPerSeason;
+        super(name, releaseYear, includedInPlan, totalRuntime);
     }
 
     public int getSeasons() {
@@ -38,6 +39,11 @@ public class TVSerie extends Title {
 
     public void setMinutesPerEpisode(int minutesPerEpisode) {
         this.minutesPerEpisode = minutesPerEpisode;
+    }
+
+    @Override
+    public int getRuntimeInMinutes() {
+        return seasons * episodesPerSeason * minutesPerEpisode;
     }
 
     public void showDetails() {
