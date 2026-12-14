@@ -1,5 +1,9 @@
 package br.com.personal.screenmatch.model;
 
+import calc.Ratable;
+
+import java.io.Serializable;
+
 public class TVSerie extends Title {
     private int seasons;
     private int episodesPerSeason;
